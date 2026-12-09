@@ -18,8 +18,6 @@ final class WeatherController extends AbstractController
     #[Route('/weather', name: 'app_weather')]
     public function index(): Response
     {
-        dd($this->weather->getWeather());
-
         return $this->render('weather/index.html.twig', [
             'controller_name' => 'WeatherController',
         ]);

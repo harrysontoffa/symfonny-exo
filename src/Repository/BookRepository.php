@@ -87,6 +87,8 @@ class BookRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    // Requêtes pour le Dashboard
+
     public function countBooks(): int
     {
         return (int) $this->createQueryBuilder('b')
@@ -94,4 +96,59 @@ class BookRepository extends ServiceEntityRepository
             ->getQuery()
             ->getSingleScalarResult();
     }
+
+    public function countReservedBooks(): int
+    {
+        return (int) $this->createQueryBuilder('b')
+            ->select('COUNT(DISTINCT b.id)') // TODO : compter les livres distincts
+            ->innerJoin('b.users', 'u')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function countReservation(): int
+    {
+        return (int) $this->createQueryBuilder('b')
+            ->select('COUNT(b.id)') // TODO : compter les livres distincts
+            ->innerJoin('b.users', 'u')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+
+    public function countUnreservedBooks(): int
+    {
+        return (int) $this->createQueryBuilder('b')
+            ->select('COUNT (b.id)')
+            ->leftJoin('b.users', 'u')
+            ->andWhere('u.id IS NULL')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function countBooksByCategory(): array
+    {
+        return $this->createQueryBuilder('b')
+            ->select('c.name AS category')
+            ->addSelect('COUNT(b.id) AS total')
+            ->innerJoin('b.categories', 'c')
+            ->groupBy('c.id, c.name')
+            ->orderBy('b.id')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findTopReservedBooks(int $limit = 5):array
+    {
+        return $this->createQueryBuilder('b')
+            ->select('b.id, b.title')
+            ->addSelect('COUNT (b.id) AS total')
+            ->innerJoin('b.users', 'u')
+            ->groupBy('b.id')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getScalarResult();
+    }
+
+    // public function getBookByCategory():array{}
 }

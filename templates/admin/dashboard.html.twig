@@ -6,5 +6,99 @@
 
 {% block main %}
     <p>Bienvenue sur le tableau de bord de Book Library.</p>
-    <p>Nombre total de livres {{ nbrBooks }}</p>
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h6">Nombre total de livres</h2>
+                    <p class="fs-2 fw-bold mb-0">{{ stats.totalBooks }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h6">Livres réservés</h2>
+                    <p class="fs-2 fw-bold mb-0">{{ stats.reservedBooks }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h6">Livres disponibles</h2>
+                    <p class="fs-2 fw-bold mb-0">{{ stats.unreservedBooks }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h6">Nombre total de réservations</h2>
+                    <p class="fs-2 fw-bold mb-0">{{ stats.totalReservations }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h6">Nombre d'utilisateurs</h2>
+                    <p class="fs-2 fw-bold mb-0">{{ stats.totalUsers }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h6">Nombre de catégories</h2>
+                    <p class="fs-2 fw-bold mb-0">{{ stats.totalCategories }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 col-xl-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h6">Taux de réservation</h2>
+                    <p class="fs-2 fw-bold mb-0">{{ stats.reservationRate }} %</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-xl-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h6">Livres par catégorie</h2>
+                    <ul class="list-group list-group-flush">
+                        {% for item in stats.bookByCategory %}
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>{{ item.category }}</span>
+                                <span class="fw-bold">{{ item.total }}</span>
+                            </li>
+                        {% else %}
+                            <li class="list-group-item">Aucune catégorie.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h6">Livres les plus réservés</h2>
+                    <ul class="list-group list-group-flush">
+                        {% for item in stats.topReservedBooks %}
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>{{ item.title }}</span>
+                                <span class="fw-bold">{{ item.total }}</span>
+                            </li>
+                        {% else %}
+                            <li class="list-group-item">Aucune réservation.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}

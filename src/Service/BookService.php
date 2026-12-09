@@ -67,11 +67,11 @@ class BookService
         $this->em->flush();
     }
 
-    public function deleteBook(?Book $book): void 
+    public function deleteBook(?Book $book): void
     {
         if (null === $book) throw new NotFoundHttpException('Le livre n\'existe pas');
         $this->em->remove($book);
         $this->em->flush();
-      
+
     }
 }
