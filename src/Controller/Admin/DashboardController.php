@@ -2,6 +2,7 @@
 
 namespace App\Controller\Admin;
 
+use App\Repository\BookRepository;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
@@ -14,15 +15,18 @@ class DashboardController extends AbstractDashboardController
 {
 
     public function __construct(
-        private AdminUrlGenerator $adminUrlGenerator
+        private AdminUrlGenerator $adminUrlGenerator,
+        private BookRepository $book_repository
     ) {}
-    
+
     public function index(): Response
     {
         $url = $this->adminUrlGenerator
         ->setController(CategoryCrudController::class)
         ->generateUrl();
-        return $this->redirect($url);
+
+        $nbrLivresTotale = $this->book_repository->countBooks();
+        return $this->render('admin/dashboard.html.twig', ['nbrBooks'=>$nbrLivresTotale]);
     }
 
     public function configureDashboard(): Dashboard
@@ -39,4 +43,5 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(UserCrudController::class, 'User', 'fa-regular fa-user');
         yield MenuItem::linkTo(ProfilIconCrudController::class, 'ProfilIcon', 'fa-regular fa-image');
     }
+
 }
