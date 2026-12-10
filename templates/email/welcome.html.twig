@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Bienvenue</title>
+</head>
+<body style="font-family: Arial, sans-serif; color: #222;">
+    <h1>Bienvenue {{ user.firstname }} {{ user.lastname }} !</h1>
+    <p>Votre compte a bien été créé avec l'adresse <strong>{{ user.email }}</strong>.</p>
+    <p>
+        <a href="{{ url('app_login') }}">Se connecter</a>
+    </p>
+</body>
+</html>

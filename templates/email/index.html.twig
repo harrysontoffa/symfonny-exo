@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Email{% endblock %}
+
+{% block body %}
+    <div class="container my-4">
+        {% if sent %}
+            <p class="text-success">L'email a bien été envoyé.</p>
+        {% else %}
+            <p class="text-danger">L'envoi de l'email a échoué. Vérifiez la configuration de MAILER_DSN.</p>
+        {% endif %}
+    </div>
+{% endblock %}
